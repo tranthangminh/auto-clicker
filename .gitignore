@@ -1,0 +1,13 @@
+# Build output
+*.exe
+
+# Data the app writes while it runs
+AutoClicker-Save&Load/
+error.log
+
+# Test builds and results
+tests/out/
+
+Thumbs.db
+desktop.ini
+.DS_Store
