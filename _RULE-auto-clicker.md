@@ -31,7 +31,7 @@
   - **Ưu tiên số 2 (Fallback dự phòng):** Quét chuỗi tiêu đề `Auto Clicker by Max v(?<v>[\d\.]+)`.
   - So sánh logic qua `NormalizeVersion`: So sánh trực tiếp giữa `remote > local` trong `System.Version` (ví dụ `1.1.1 > 1.1` $\rightarrow$ `HasUpdate = true`).
 - **Quy trình 4 bước chuẩn khi phát hành phiên bản mới:**
-  1. *Phía App C#:* Cập nhật version trong `Properties/AssemblyInfo.cs` (ví dụ `1.1.1.0`), chạy `build.bat` để biên dịch file `.exe` mới (tự động copy vào `products/Windows Apps/` của repo web `D:\Installer\Github\tranthangminh.github.io`).
+  1. *Phía App C#:* Cập nhật version trong `Properties/AssemblyInfo.cs` (ví dụ `1.1.1.0`), chạy `build.bat` để biên dịch file `.exe` mới.
   2. *Phía Website:* Cập nhật số phiên bản mới vào thuộc tính `content` của thẻ `<meta name="app-latest-version" content="...">` trong file `products/auto-clicker.html`.
   3. *Phía Song ngữ & SEO:* Đồng bộ `title` trong `products/auto-clicker-i18n.js` và bump cache version `?v=...` trên HTML.
   4. *Phía GitHub:* Ghi mục `## X.Y.Z` trên cùng trong `CHANGELOG.md`, trùng version với `AssemblyInfo.cs`. Push lên `main` thì `.github/workflows/release.yml` tự build và tạo bản nháp Release `vX.Y.Z`; quét VirusTotal rồi bấm Publish.

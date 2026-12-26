@@ -96,17 +96,6 @@ for /d %%D in ("%~dp0src_*") do (
     if !ERRORLEVEL! equ 0 (
         set /a SUCCESS_COUNT+=1
         echo !GREEN![OK] Successfully built: "%~dp0!APP_NAME!.exe"!RESET!
-
-        :: Copy exe to the website repo when it is on this machine
-        set "WEB_DIR=%~dp0..\..\tranthangminh.github.io\products\Windows Apps"
-        if exist "!WEB_DIR!\" (
-            copy /Y "%~dp0!APP_NAME!.exe" "!WEB_DIR!\" >nul
-            if !ERRORLEVEL! equ 0 (
-                echo !GREEN![OK] Copied to website: "!WEB_DIR!\!APP_NAME!.exe"!RESET!
-            ) else (
-                echo !YELLOW![WARN] Copy to website failed for "!APP_NAME!"!RESET!
-            )
-        )
     ) else (
         echo !RED![ERROR] Build failed for "!APP_NAME!"!RESET!
     )
